@@ -27,6 +27,9 @@ impl World {
     }
 
     pub fn set(&mut self, x: usize, y: usize, material: impl Element + 'static) {
+        if x >= self.width || y >= self.height {
+            return;
+        }
         self.cells[x][y] = Some(Box::new(material));
     }
 
