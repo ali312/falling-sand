@@ -22,15 +22,29 @@ impl World {
         }
     }
 
+    pub fn resize(&mut self, width: usize, height: usize) {
+        self.cells.truncate(width);
+        self.cells
+            .resize_with(width, || (0..height).map(|_| None).collect());
+
+        for column in &mut self.cells {
+            column.truncate(height);
+            column.resize_with(height, || None);
+        }
+
+        self.width = width;
+        self.height = height;
+    }
+
     pub fn is_cell_empty(&self, x: usize, y: usize) -> bool {
         x < self.width && y < self.height && self.cells[x][y].is_none()
     }
 
-    pub fn set(&mut self, x: usize, y: usize, material: impl Element + 'static) {
+    pub fn set(&mut self, x: usize, y: usize, element: impl Element + 'static) {
         if x >= self.width || y >= self.height {
             return;
         }
-        self.cells[x][y] = Some(Box::new(material));
+        self.cells[x][y] = Some(Box::new(element));
     }
 
     pub fn update(&mut self) {
@@ -54,8 +68,8 @@ impl World {
 
         for y in 0..height {
             for x in 0..width {
-                if let Some(material) = &self.cells[x][y] {
-                    buffer[(x as u16, y as u16)].set_bg(material.color());
+                if let Some(element) = &self.cells[x][y] {
+                    buffer[(x as u16, y as u16)].set_bg(element.color());
                 }
             }
         }
