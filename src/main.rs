@@ -8,6 +8,10 @@ use crossterm::event::{
     MouseEventKind,
 };
 use crossterm::execute;
+use ratatui::{
+    layout::{Constraint, Layout},
+    widgets::Paragraph,
+};
 use std::io::{self, stdout};
 use std::time::Duration;
 
@@ -34,6 +38,15 @@ fn run(terminal: &mut ratatui::DefaultTerminal) -> io::Result<()> {
         world.update();
 
         terminal.draw(|frame| {
+            let [header_area, _] =
+                Layout::vertical([Constraint::Length(1), Constraint::Min(0)]).areas(frame.area());
+
+            let info = Paragraph::new(format!(
+                "Current element: {:?} - [1] Stone  [2] Sand  [3] Water  [q] Quit.",
+                element_type
+            ));
+            frame.render_widget(info, header_area);
+
             world.render(frame);
         })?;
 
