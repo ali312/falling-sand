@@ -1,5 +1,4 @@
 use ratatui::Frame;
-use ratatui::layout::Position;
 
 use crate::elements::Element;
 
@@ -49,7 +48,7 @@ impl World {
 
     pub fn update(&mut self) {
         for y in (0..self.height).rev() {
-            for x in (0..self.width) {
+            for x in 0..self.width {
                 if let Some(element) = &self.cells[x][y] {
                     let (next_x, next_y) = element.next_position((x, y), self);
                     self.cells[next_x][next_y] = self.cells[x][y].take();
